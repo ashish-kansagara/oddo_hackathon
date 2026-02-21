@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FleetFlow - Fleet Command Login</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CORE VARIABLES --- */
+        :root {
+            --primary-blue: #0b457f;
+            --secondary-blue: #1e6eb8;
+            --text-dark: #333333;
+            --text-light: #777777;
+            --border-color: #d1d5db;
+            --bg-input: #f9fafb;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* --- BACKGROUND & LAYOUT --- */
+    
+/* --- BACKGROUND & LAYOUT --- */
+body {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 10%;
+    margin: 0;
+    /* Reduced opacity from 0.9/0.8 to 0.4/0.2 for a lighter feel */
+    background: linear-gradient(135deg, rgba(11, 69, 127, 0.4), rgba(30, 110, 184, 0.2)),
+                url('https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&q=80&w=1000') center/cover;
+    z-index: 1;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Changed circle at 90% to circle at 10% */
+    background: radial-gradient(circle at 10% 50%, transparent 0%, rgba(5, 44, 84, 0.8) 60%, #052c54 100%);
+    z-index: 1;
+}
+
+/* Optional: Add a subtle glow behind the login card */
+.login-card {
+    position: relative;
+    z-index: 2;
+    background: var(--white);
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    border-radius: 16px;
+    /* Enhanced shadow for depth against the dark background */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+        /* --- HEADER & LOGO --- */
+        .logo-container {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logo-icon {
+            font-size: 40px;
+            color: var(--secondary-blue);
+            margin-bottom: 10px;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            color: var(--secondary-blue);
+        }
+
+        .login-divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light);
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .login-divider::before,
+        .login-divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .login-divider:not(:empty)::before {
+            margin-right: .5em;
+        }
+
+        .login-divider:not(:empty)::after {
+            margin-left: .5em;
+        }
+
+        /* --- FORM FIELDS --- */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i.left-icon {
+            position: absolute;
+            left: 15px;
+            color: var(--text-light);
+            font-size: 16px;
+        }
+
+        .input-wrapper input,
+        .input-wrapper select {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            /* Extra left padding for the icon */
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 15px;
+            color: var(--text-dark);
+            background-color: var(--bg-input);
+            outline: none;
+            transition: all 0.3s ease;
+            appearance: none;
+            /* Removes default dropdown arrow to style custom if needed */
+        }
+
+        /* Re-add dropdown arrow for select */
+        .input-wrapper select {
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23777777%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px top 50%;
+            background-size: 12px auto;
+        }
+
+        .input-wrapper input:focus,
+        .input-wrapper select:focus {
+            border-color: var(--secondary-blue);
+            box-shadow: 0 0 0 3px rgba(30, 110, 184, 0.15);
+            background-color: var(--white);
+        }
+
+        .input-wrapper i.right-icon {
+            position: absolute;
+            right: 15px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .input-wrapper i.right-icon:hover {
+            color: var(--primary-blue);
+        }
+
+        /* --- BUTTON & LINKS --- */
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(11, 69, 127, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(11, 69, 127, 0.4);
+        }
+
+        .forgot-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: var(--secondary-blue);
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .forgot-link:hover {
+            color: var(--primary-blue);
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                justify-content: center;
+                padding-right: 0;
+            }
+
+            .login-card {
+                margin: 20px;
+                padding: 30px;
+            }
+        }
+        
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+        <div class="logo-container">
+            <i class="fa-solid fa-truck-fast logo-icon"></i>
+            <div class="logo-text">Fleet<span>Flow</span></div>
+            <div class="login-divider">Login</div>
+        </div>
+
+        <form id="loginForm" onsubmit="event.preventDefault(); alert('Login System Accessed!');">
+
+            <div class="form-group">
+                <label for="role">Role</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-user-tie left-icon"></i>
+                    <select id="role" required>
+                         <option value="" disabled selected>Choose Role...</option>
+                        <option value="manager">Manager</option>
+                        <option value="dispatcher">Dispatcher</option>
+                        <option value="safety">Safety Officer</option>
+                        
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="username">Email</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-user left-icon"></i>
+                    <input type="text" id="username" placeholder="Enter your email" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-lock left-icon"></i>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                    <i class="fa-regular fa-eye right-icon" id="togglePassword"></i>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-login">
+                <i class="fa-solid fa-lock"></i> Access System
+            </button>
+
+            <a href="forgotpass.html" class="forgot-link">Forgot Password?</a>
+
+            <div style="margin-top: 25px; text-align: center; font-size: 14px; color: #666;">
+                Don't have an account?
+                <a href="register.html"
+                    style="color: var(--secondary-blue); font-weight: 600; text-decoration: none;">Register Here</a>
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+        // Replace the existing <script> in login.html with this:
+const togglePassword = document.querySelector('#togglePassword');
+const passwordInput = document.querySelector('#password');
+
+togglePassword.addEventListener('click', function (e) {
+    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+    passwordInput.setAttribute('type', type);
+    this.classList.toggle('fa-eye');
+    this.classList.toggle('fa-eye-slash');
+
+});
+
+// New Login Logic
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const role = document.getElementById('role').value;
+    const email = document.getElementById('username').value;
+
+    // Save "Session" data
+    localStorage.setItem('fleetRole', role);
+    localStorage.setItem('userEmail', email);
+    localStorage.setItem('isLoggedIn', 'true');
+
+    window.location.href = 'index.html';
+});
+     
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const role = document.getElementById('role').value;
+    const email = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+
+    try {
+        const response = await fetch('http://localhost:8080/api/auth/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            // Login successful
+            localStorage.setItem('fleetRole', data.user.role);
+            localStorage.setItem('userEmail', data.user.email);
+            localStorage.setItem('isLoggedIn', 'true');
+            window.location.href = 'index.html';
+        } else {
+            alert(data.message || 'Login failed!');
+        }
+
+    } catch (err) {
+        console.error(err);
+        alert('Server not reachable!');
+    }
+});
+        
+        
+    </script>
+
+</body>
+
+</html>

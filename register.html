@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FleetFlow - New Account Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-blue: #0b457f;
+            --secondary-blue: #1e6eb8;
+            --accent-blue: #3b82f6;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --white: #ffffff;
+            --error: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-light);
+            background-image: radial-gradient(circle at 2px 2px, #e2e8f0 1px, transparent 0);
+            background-size: 24px 24px;
+            padding: 20px;
+        }
+
+        .register-container {
+            display: flex;
+            background: var(--white);
+            width: 1000px;
+            max-width: 100%;
+            height: 90vh;
+            min-height: 600px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        /* --- LEFT SIDE: BRANDING --- */
+        .brand-sidebar {
+            flex: 0.9;
+            background: var(--primary-blue);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 60px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Improved Overlay Pattern */
+        .brand-sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(11, 69, 127, 0.9), rgba(30, 110, 184, 0.8)),
+                url('https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&q=80&w=1000') center/cover;
+            z-index: 1;
+        }
+
+        .brand-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand-content h1 {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .brand-content p {
+            font-size: 18px;
+            opacity: 0.85;
+            line-height: 1.6;
+        }
+
+        .feature-list {
+            margin-top: 40px;
+            list-style: none;
+        }
+
+        .feature-list li {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 18px;
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+        }
+
+        .feature-list i {
+            color: #60a5fa;
+            font-size: 18px;
+        }
+
+        /* --- RIGHT SIDE: FORM --- */
+        .form-sidebar {
+            flex: 1.1;
+            padding: 50px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+        }
+
+        .form-header {
+            margin-bottom: 35px;
+        }
+
+        .form-header h2 {
+            color: var(--text-dark);
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .form-header p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-top: 8px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        /* Add this to your CSS for better input alignment */
+        .input-box input,
+        .input-box select {
+            height: 48px;
+            /* Consistent height prevents layout jumps */
+        }
+
+        /* Ensure icons stay centered even if the input height changes */
+        .input-box i.main-icon {
+            pointer-events: none;
+            /* Allows clicking "through" the icon to focus input */
+        }
+
+        .input-box {
+            position: relative;
+        }
+
+        .input-box input,
+        .input-box select {
+            width: 100%;
+            padding: 14px 14px 14px 44px;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #fcfcfd;
+            color: var(--text-dark);
+        }
+
+        .input-box i.main-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .input-box input:focus,
+        .input-box select:focus {
+            border-color: var(--accent-blue);
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        .input-box input:focus+i {
+            color: var(--accent-blue);
+        }
+        .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+        /* Dynamic Field Styling */
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- CUSTOM CHECKBOX --- */
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-blue);
+            margin-top: 2px;
+        }
+
+        .checkbox-group label {
+            font-weight: 400;
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* --- BUTTONS --- */
+        .btn-register {
+            width: 100%;
+            background: var(--primary-blue);
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .btn-register:hover {
+            background: var(--secondary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-redirect {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .login-redirect a {
+            color: var(--primary-blue);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .login-redirect a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .brand-sidebar {
+                display: none;
+            }
+
+            .register-container {
+                width: 500px;
+                height: auto;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-container">
+        <div class="brand-sidebar">
+            <div class="brand-content">
+                <h1>FleetFlow</h1>
+                <p>Optimize your logistics and empower your fleet with real-time data and automated intelligence.</p>
+
+                <ul class="feature-list">
+                    <li><i class="fa-solid fa-location-dot"></i> Real-time GPS Tracking</li>
+                    <li><i class="fa-solid fa-route"></i> Smart Route Optimization</li>
+                    <li><i class="fa-solid fa-chart-line"></i> Advanced Driver Analytics</li>
+                </ul>
+            </div>
+            <div class="brand-content" style="font-size: 13px; opacity: 0.6;">
+                © 2026 FleetFlow Logistics Solutions.
+            </div>
+        </div>
+
+        <div class="form-sidebar">
+            <div class="form-header">
+                <h2>Register Yourself</h2>
+                <p>Enter your details to request system access.</p>
+            </div>
+
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+                        <label>Full Name</label>
+                        <div class="input-box">
+                            <i class="fa-solid fa-user main-icon"></i>
+                            <input type="text" placeholder="John Doe" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Work Email</label>
+                        <div class="input-box">
+                            <i class="fa-solid fa-envelope main-icon"></i>
+                            <input type="email" placeholder="john@company.com" required>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group full-width">
+                        <label>Role</label>
+                        <div class="input-box">
+                            <i class="fa-solid fa-id-badge main-icon"></i>
+                            <select id="roleSelect" onchange="toggleLicenseField()" required>
+                                <option value="" disabled selected>Select your role</option>
+                                <option value="manager">Manager</option>
+                                <option value="dispatcher">Dispatcher</option>
+                                <option value="safety">Safety Officer</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <div class="input-box">
+                            <i class="fa-solid fa-lock main-icon"></i>
+                            <input type="password" id="pass1" placeholder="Enter Password" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <div class="input-box">
+                            <i class="fa-solid fa-lock main-icon"></i>
+                            <input type="password" id="pass2" placeholder="Confirm Password" required>
+                        </div>
+                    </div>
+
+                    <div class="full-width">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terms" required>
+                            <label for="terms">
+                                I agree to the <a href="term&condition.html">Terms and conditions</a>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-register">Create Account</button>
+
+                <div class="login-redirect">
+                    Already have an account? <a href="login.html">Log In</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+   <script>
+async function handleRegister(event) {
+    event.preventDefault();
+
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('pass1').value;
+    const confirmPassword = document.getElementById('pass2').value;
+    const role = document.getElementById('roleSelect').value;
+
+    if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    if (!role) {
+        alert("Please select a role");
+        return;
+    }
+
+    const submitBtn = document.querySelector('.btn-register');
+    submitBtn.innerText = "Creating Account...";
+    submitBtn.disabled = true;
+
+    try {
+        const response = await fetch('http://localhost:8080/api/auth/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, password, role })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            alert("Account created successfully! Redirecting to login...");
+            window.location.href = "login.html";
+        } else {
+            alert(data.message || "Registration failed!");
+        }
+
+    } catch (err) {
+        console.error(err);
+        alert("Server not reachable!");
+    } finally {
+        submitBtn.innerText = "Create Account";
+        submitBtn.disabled = false;
+    }
+}
+</script>
+
+   
+
+</body>
+
+</html>
